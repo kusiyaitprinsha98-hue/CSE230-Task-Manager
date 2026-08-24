@@ -29,3 +29,12 @@ cd frontend
 npm install
 npm run dev
 Runs on http://localhost:5173
+
+### **Push to GitHub**
+
+Save the file (**`Ctrl + S`**), open your terminal, and run:
+
+```bash
+git add README.md
+git commit -m "Update root README documentation"
+git push origin main
