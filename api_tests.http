@@ -1,0 +1,50 @@
+### Variable Setup (Replace TOKEN and TASK_ID after running step 2 & 3)
+@baseUrl = http://localhost:6000/api
+@token = YOUR_JWT_TOKEN_HERE
+@taskId = YOUR_TASK_ID_HERE
+
+### 1. Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+### 2. Login User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+### 3. Create Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Complete Assignment",
+  "description": "Testing MERN stack endpoints directly in VS Code",
+  "dueDate": "2026-08-25"
+}
+
+### 4. Get All Tasks
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+
+### 5. Update Task
+PUT {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "isCompleted": true
+}
+
+### 6. Delete Task
+DELETE {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{token}}
